@@ -1,0 +1,10 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+
+# Vercel 本地链接缓存（删除此文件夹可修复 "linked project does not have id"）
+.vercel
+
+# 若以后用 npm 打包可取消下面注释
+# node_modules/

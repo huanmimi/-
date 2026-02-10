@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB56B" />
+      <stop offset="100%" stop-color="#FF8C42" />
+    </linearGradient>
+    <linearGradient id="belly" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2DA" />
+      <stop offset="100%" stop-color="#FFDAB6" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="#FFEFD7" />
+  <g transform="translate(20 18)">
+    <path
+      d="M40 0c14 2 26 12 30 24 4 12-2 26-10 36s-18 16-28 16-20-6-28-16S0 36 4 24C8 12 20 2 34 0z"
+      fill="url(#body)"
+    />
+    <ellipse cx="34" cy="63" rx="20" ry="18" fill="url(#belly)" />
+    <path
+      d="M10 26c-4-4-10-6-10-6 2-8 10-14 18-12 4 1 8 3 12 6-12 2-18 12-20 12z"
+      fill="#FFE5C4"
+    />
+    <path
+      d="M58 26c4-4 10-6 10-6-2-8-10-14-18-12-4 1-8 3-12 6 12 2 18 12 20 12z"
+      fill="#FFE5C4"
+    />
+    <ellipse cx="26" cy="38" rx="6" ry="8" fill="#FFFFFF" />
+    <ellipse cx="26" cy="38" rx="3" ry="4" fill="#1F2933" />
+    <ellipse cx="44" cy="38" rx="6" ry="8" fill="#FFFFFF" />
+    <ellipse cx="44" cy="38" rx="3" ry="4" fill="#1F2933" />
+    <ellipse cx="34" cy="52" rx="4" ry="3" fill="#FFB56B" />
+    <path
+      d="M24 60c4 6 16 6 20 0"
+      stroke="#1F2933"
+      stroke-width="3"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M18 12c-2-8 8-12 12-6 2 4 2 6 2 6-4-2-10-2-14 0z"
+      fill="#FFCE9A"
+    />
+    <path
+      d="M50 12c2-8-8-12-12-6-2 4-2 6-2 6 4-2 10-2 14 0z"
+      fill="#FFCE9A"
+    />
+  </g>
+</svg>

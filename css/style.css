@@ -1,0 +1,491 @@
+:root {
+  --sunshine: #ff8c42;
+  --sky: #4ecdc4;
+  --lemon: #ffe66d;
+  --strawberry: #ff6b6b;
+  --meadow: #95e1d3;
+  --bg-top: #fff5e6;
+  --bg-bottom: #fffef0;
+  --card-shadow: 0 20px 40px rgba(78, 205, 196, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.bg-soft-gradient {
+  background: linear-gradient(135deg, var(--bg-top), var(--bg-bottom));
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 15px 30px rgba(255, 140, 66, 0.18);
+}
+
+.floating {
+  animation: floating 4.5s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.entrance-card {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.3s ease;
+}
+
+.entrance-card:hover {
+  transform: rotateY(12deg) rotateX(6deg) translateY(-8px);
+  box-shadow: var(--card-shadow);
+}
+
+.entrance-card .card-inner {
+  transform: translateZ(40px);
+}
+
+.btn-playful {
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-playful:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.14);
+}
+
+.btn-playful:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.pill {
+  border-radius: 999px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pill.active {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08);
+}
+
+#modal-root {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+  pointer-events: auto;
+}
+
+.modal-content {
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+.grade-tabs {
+  -webkit-overflow-scrolling: touch;
+}
+
+.grade-tabs::-webkit-scrollbar {
+  height: 6px;
+}
+
+.grade-tabs::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 140, 66, 0.5);
+  border-radius: 999px;
+}
+
+.grammar-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.grammar-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(149, 225, 211, 0.35);
+}
+
+.lucky-assistant {
+  position: fixed;
+  inset: auto 16px 16px 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+/* 导入/书架/阅读页：点击区域穿透，避免挡住 OCR 等按钮；头像仍可拖拽移动 */
+body.on-textbook-page .lucky-assistant .lucky-hit-area {
+  pointer-events: none;
+}
+
+.lucky-avatar {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #ff984f, #ff7a20);
+  box-shadow: 0 12px 24px rgba(255, 140, 66, 0.4);
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: grab;
+}
+.lucky-avatar:active {
+  cursor: grabbing;
+}
+
+.lucky-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: luckyBlink 5s infinite;
+}
+
+.lucky-accessories {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 4px 6px;
+  pointer-events: none;
+}
+
+.lucky-accessories span {
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.lucky-tail {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle at 12px 12px, #ffd8b5, transparent 65%);
+  bottom: 8px;
+  right: -6px;
+  border-radius: 50%;
+  animation: tailWag 2.2s ease-in-out infinite;
+}
+
+.lucky-hit-area {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.lucky-bubble {
+  max-width: 220px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 12px 16px;
+  box-shadow: 0 18px 40px rgba(78, 205, 196, 0.28);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  position: relative;
+  pointer-events: auto;
+}
+
+.lucky-bubble::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  bottom: 14px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 12px solid #ffffff;
+}
+
+.lucky-bubble.hidden {
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+}
+
+.progress-ring {
+  position: relative;
+  width: 110px;
+  height: 110px;
+}
+
+.progress-ring svg {
+  transform: rotate(-90deg);
+  width: 110px;
+  height: 110px;
+}
+
+.progress-ring circle {
+  fill: none;
+  stroke-width: 12px;
+  stroke-linecap: round;
+}
+
+.progress-ring .track {
+  stroke: rgba(255, 255, 255, 0.5);
+}
+
+.progress-ring .indicator {
+  stroke: var(--sunshine);
+  stroke-dasharray: 314;
+  stroke-dashoffset: 314;
+  transition: stroke-dashoffset 0.4s ease;
+}
+
+.combo-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 230, 109, 0.45), transparent 70%);
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+}
+
+@keyframes luckyBlink {
+  0%,
+  92%,
+  100% {
+    filter: none;
+  }
+  94%,
+  96% {
+    filter: brightness(0.3);
+  }
+}
+
+@keyframes tailWag {
+  0%,
+  100% {
+    transform: rotate(8deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+.pet-stage {
+  perspective: 1200px;
+}
+
+.pet-frame {
+  width: 220px;
+  height: 220px;
+  border-radius: 40px;
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  box-shadow: 0 25px 50px rgba(149, 225, 211, 0.4);
+  overflow: hidden;
+}
+
+.pet-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: floating 5s ease-in-out infinite;
+}
+
+.pet-frame .pet-accessories {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px 14px;
+  pointer-events: none;
+}
+
+.pet-frame .pet-accessories span {
+  font-size: 2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.coin-wallet {
+  position: relative;
+  padding-left: 42px;
+}
+
+.coin-wallet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffe66d, #ffce3d);
+  border: 2px solid rgba(255, 204, 0, 0.4);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12);
+}
+
+.combo-counter {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: #ffe66d;
+  text-shadow: 0 0 15px rgba(255, 230, 109, 0.8), 0 0 25px rgba(255, 140, 66, 0.75);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 70;
+}
+
+.keyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  gap: 12px;
+}
+
+.word-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 58px;
+  border-radius: 16px;
+  font-size: 1.8rem;
+  color: #1e293b;
+  background: rgba(253, 253, 253, 0.92);
+  box-shadow: inset 0 0 0 3px rgba(78, 205, 196, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.word-slot.filled {
+  background: rgba(255, 140, 66, 0.18);
+  box-shadow: inset 0 0 0 3px rgba(255, 140, 66, 0.35);
+}
+
+.word-slot.correct {
+  background: rgba(78, 205, 196, 0.4);
+  color: #0f172a;
+}
+
+.word-slot.incorrect {
+  background: rgba(255, 107, 107, 0.4);
+  color: #ffffff;
+}
+
+.word-card-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 36px rgba(78, 205, 196, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.word-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .lucky-assistant {
+    inset: auto 12px 76px 12px;
+    transform: scale(0.85);
+  }
+
+  .bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 18px 20px calc(18px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    border-top: 2px solid rgba(255, 140, 66, 0.2);
+    box-shadow: 0 -15px 25px rgba(255, 140, 66, 0.15);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lucky-assistant {
+    inset: auto 20px 20px 20px;
+  }
+}
+
+/* 教科书导入与阅读 */
+.upload-area {
+  cursor: pointer;
+}
+.upload-area:focus-within {
+  outline: 2px solid var(--tw-color-sky, #4ECDC4);
+  outline-offset: 2px;
+}
+.import-step .rounded-2xl table {
+  border-collapse: collapse;
+}
+.import-step th,
+.import-step td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+.word-card {
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+.word-card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* AI 学习助手面板 */
+.ai-chat-panel {
+  border-right: 2px solid rgba(78, 205, 196, 0.3);
+}
+.ai-chat-panel .ai-messages {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.ai-chat-panel .ai-messages::-webkit-scrollbar {
+  width: 6px;
+}
+.ai-chat-panel .ai-messages::-webkit-scrollbar-thumb {
+  background: rgba(78, 205, 196, 0.5);
+  border-radius: 3px;
+}
+.ai-chat-toggle {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.ai-chat-toggle:hover {
+  background: #3db8b0;
+  transform: translateY(-50%) translateX(2px);
+}

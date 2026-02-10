@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bodyLv2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA76B" />
+      <stop offset="100%" stop-color="#FF7A2A" />
+    </linearGradient>
+    <linearGradient id="bellyLv2" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6E6" />
+      <stop offset="100%" stop-color="#FFD8B0" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="26" fill="#FFF4E3" />
+  <g transform="translate(18 16)">
+    <path
+      d="M42 0c14 2 26 12 30 24 4 12-2 28-12 38s-22 18-34 16-20-10-26-20S-2 30 4 18C10 6 28-2 42 0z"
+      fill="url(#bodyLv2)"
+    />
+    <ellipse cx="40" cy="68" rx="22" ry="20" fill="url(#bellyLv2)" />
+    <path
+      d="M12 28c-4-4-10-6-10-6 2-8 10-14 18-12 4 1 8 3 12 6-12 2-18 12-20 12z"
+      fill="#FFE5C4"
+    />
+    <path
+      d="M62 28c4-4 10-6 10-6-2-8-10-14-18-12-4 1-8 3-12 6 12 2 18 12 20 12z"
+      fill="#FFE5C4"
+    />
+    <ellipse cx="32" cy="42" rx="7" ry="9" fill="#FFFFFF" />
+    <ellipse cx="32" cy="42" rx="3" ry="4" fill="#1F2933" />
+    <ellipse cx="50" cy="42" rx="7" ry="9" fill="#FFFFFF" />
+    <ellipse cx="50" cy="42" rx="3" ry="4" fill="#1F2933" />
+    <ellipse cx="41" cy="58" rx="4" ry="3" fill="#FFC489" />
+    <path
+      d="M38 48c4 3 10 3 14 0"
+      stroke="#1F2933"
+      stroke-width="3"
+      stroke-linecap="round"
+      fill="none"
+    />
+    <path
+      d="M20 15c-2-8 8-12 12-6 2 4 2 6 2 6-4-2-10-2-14 0z"
+      fill="#FFD09D"
+    />
+    <path
+      d="M58 15c2-8-8-12-12-6-2 4-2 6-2 6 4-2 10-2 14 0z"
+      fill="#FFD09D"
+    />
+    <path
+      d="M14 64c14 8 44 8 58 0l-3 16c-14 8-38 8-52 0z"
+      fill="#FFCF63"
+    />
+    <path
+      d="M14 64c6 3 18 5 28 5s22-2 30-5c0 0-4-10-30-10s-28 10-28 10z"
+      fill="#FF8C42"
+      opacity="0.85"
+    />
+    <path
+      d="M18 68c6 4 16 6 24 6s18-2 24-6l-1 6c-6 4-14 5-23 5s-18-1-24-5z"
+      fill="#FDD26A"
+    />
+    <rect x="22" y="64" width="38" height="6" rx="3" fill="#FFF5D2" opacity="0.6" />
+  </g>
+</svg>

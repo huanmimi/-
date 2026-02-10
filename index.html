@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lucky英语乐园</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              baloo: ['"Baloo 2"', "cursive"],
+            },
+            colors: {
+              sunshine: "#FF8C42",
+              sky: "#4ECDC4",
+              lemon: "#FFE66D",
+              strawberry: "#FF6B6B",
+              meadow: "#95E1D3",
+            },
+            boxShadow: {
+              playful: "0 4px 0 rgba(0, 0, 0, 0.1)",
+            },
+          },
+        },
+      };
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"
+      defer
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script>
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-soft-gradient font-baloo text-slate-800 selection:bg-lemon selection:text-slate-900">
+    <div id="ai-chat-root"></div>
+    <div id="app" class="flex min-h-screen flex-col overflow-hidden"></div>
+
+    <div id="modal-root"></div>
+
+    <div id="lucky-assistant" class="lucky-assistant pointer-events-auto">
+      <div class="lucky-avatar">
+        <img
+          id="lucky-avatar-img"
+          src="assets/images/lucky_lv1.svg"
+          alt="Lucky 小狐狸"
+          class="lucky-img"
+          draggable="false"
+        />
+        <div id="lucky-accessories" class="lucky-accessories" aria-hidden="true"></div>
+        <div class="lucky-tail"></div>
+      </div>
+      <button id="lucky-button" class="lucky-hit-area" aria-label="和Lucky互动"></button>
+      <div id="lucky-bubble" class="lucky-bubble hidden">
+        <p id="lucky-bubble-text">嗨，我是Lucky！一起学习吧！</p>
+      </div>
+    </div>
+
+    <div id="global-audio"></div>
+
+    <script>
+      // 若通过 file:// 打开或脚本未运行，延迟检测并提示正确打开方式。
+      setTimeout(function () {
+        var app = document.getElementById("app");
+        if (!app || app.hasChildNodes()) return;
+        var isLocalhost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+        var msg = "";
+        if (isLocalhost) {
+          msg =
+            '<div style="padding:2rem;text-align:center;max-width:480px;margin:2rem auto;color:#333;font-family:sans-serif">' +
+            '<p style="font-size:1.35rem;margin-bottom:1rem;font-weight:bold;color:#c00">加载异常</p>' +
+            '<p style="margin-bottom:1rem;line-height:1.6">您已通过本地地址访问，但页面脚本未正常执行。</p>' +
+            '<p style="margin-bottom:1rem;font-size:0.95rem">请按 <strong>F12</strong> 打开开发者工具，在「控制台」(Console) 中查看是否有<strong>红色报错</strong>，将报错内容反馈给开发者。</p>' +
+            "</div>";
+        } else {
+          msg =
+            '<div style="padding:2rem;text-align:center;max-width:480px;margin:2rem auto;color:#333;font-family:sans-serif">' +
+            '<p style="font-size:1.35rem;margin-bottom:1rem;font-weight:bold;color:#FF8C42">页面未能加载</p>' +
+            '<p style="margin-bottom:1rem;line-height:1.6">本应用<strong>不能直接双击 index.html</strong>，必须通过本地服务器用浏览器访问。</p>' +
+            '<p style="margin-bottom:0.75rem;font-size:0.95rem;color:#333"><strong>正确步骤：</strong></p>' +
+            '<ol style="text-align:left;margin:0 auto 1rem;max-width:360px;line-height:2;font-size:0.95rem">' +
+            '<li>双击项目里的 <code style="background:#E0F7FA;padding:2px 6px;border-radius:4px">start-simple.bat</code></li>' +
+            '<li>等黑窗口出现 <strong>Serving!</strong> 后不要关闭</li>' +
+            '<li>在浏览器<strong>地址栏</strong>输入 <code style="background:#fff3e0;padding:2px 6px">http://localhost:3000</code> 后回车</li>' +
+            '</ol>' +
+            '<p style="font-size:0.9rem;color:#666">不要从文件夹里点 index.html 打开，必须输入上面地址。</p>' +
+            "</div>";
+        }
+        app.innerHTML = msg;
+      }, 4000);
+    </script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
